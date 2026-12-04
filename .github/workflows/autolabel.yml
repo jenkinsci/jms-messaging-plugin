@@ -1,8 +1,8 @@
 name: Autolabel pull requests
 # Applies changelog labels to pull requests automatically, using the
 # release-drafter autolabeler rules from the shared jenkinsci/.github config.
-# This only labels PRs (disable-releaser: true) — it never drafts or cuts a
-# release. Maintainers can still add/adjust labels by hand.
+# The dedicated autolabeler action only labels PRs. Maintainers can still
+# add or adjust labels by hand.
 on:
   pull_request_target:
     types:
@@ -18,8 +18,6 @@ jobs:
   autolabel:
     runs-on: ubuntu-latest
     steps:
-      - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
-        with:
-          disable-releaser: true
+      - uses: release-drafter/release-drafter/autolabeler@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
